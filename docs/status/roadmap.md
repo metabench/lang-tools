@@ -1,5 +1,5 @@
 Status: WIP
-Last-Updated: 2026-01-05
+Last-Updated: 2026-12-30
 Owner: @unassigned
 
 # Roadmap
@@ -8,7 +8,7 @@ Owner: @unassigned
 
 | Item | Docs | Owner | Next Checkpoint |
 | --- | --- | --- | --- |
-| None | - | - | - |
+| [Optional compilers](https://github.com/metabench/lang-tools/issues/1) | [Compiler API](../content/compilers.md) | @unassigned | Review registration and option forwarding |
 
 ## Completed
 

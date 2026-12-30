@@ -70,20 +70,6 @@ Object.assign(ec, lang_mini);
 //  compiler being a subset of transformer.
 //  codec also being a subset of transformer.
 
-
-
-
-
-// a compile command too, for command line usage.
-
-
-// lang_mini.compilers.load('babel', babel.transform) ???
-//  but will need to be able to send options through to compilers too.
-//  Could have named option sets, easier shorthands.
-
-
-
-
-
+ec.compilers = require('./transform/compiler');
 
 module.exports = ec;

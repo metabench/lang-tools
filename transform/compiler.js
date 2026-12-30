@@ -1,18 +1,36 @@
-
 const Transformer = require('./transformer');
 
-// Possibly this should be higher level, using fnl as a platform?
-//  Being able to use observables at least.
+const transforms = new Map();
 
-// Should be able to use streams & more complex suitable data types.
-
-
+function validate_name(name) {
+    if (typeof name !== 'string' || !name.trim()) {
+        throw new TypeError('Compiler name must be a non-empty string');
+    }
+}
 
 class Compiler extends Transformer {
     constructor(spec) {
-
         super(spec);
+    }
 
+    static load(name, transform) {
+        validate_name(name);
+        if (typeof transform !== 'function') {
+            throw new TypeError('Compiler must be a function');
+        }
+        if (transforms.has(name)) {
+            throw new Error(`Compiler already loaded: ${name}`);
+        }
+        transforms.set(name, transform);
+    }
+
+    static compile(name, source, options) {
+        validate_name(name);
+        const transform = transforms.get(name);
+        if (!transform) {
+            throw new Error(`Unknown compiler: ${name}`);
+        }
+        return transform(source, options);
     }
 }
 

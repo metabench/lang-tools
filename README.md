@@ -712,6 +712,9 @@ lang.fp
 // ... and all other lang-mini exports
 ```
 
+Applications can [register their own compilers](docs/content/compilers.md) with
+`lang.compilers.load(name, transform)` and call `lang.compilers.compile(name, source, options)`.
+
 ### Utility Functions (lang.util)
 
 ```javascript
